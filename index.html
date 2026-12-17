@@ -2765,5 +2765,19 @@ function selectText(w) { var r = document.createRange(); r.selectNodeContents(w.
   });
 })();
 </script>
+<script>
+/* External links open in a new tab; in-page links do not. A delegated listener, because the decision guide renders links after load. */
+(function () {
+  function newTab(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !/^https?:$/.test(a.protocol)) return;
+    if (a.origin + a.pathname + a.search === location.origin + location.pathname + location.search) return;
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
+  document.addEventListener("click", newTab, true);
+  document.addEventListener("auxclick", newTab, true);
+})();
+</script>
 </body>
 </html>
