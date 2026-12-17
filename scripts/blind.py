@@ -29,8 +29,14 @@ BLOCKLIST = [
     "Eric Luo",
     "Lane Luo",
     "Luo, Lan E.",
+    "lan.luo@",
+    "Zwebner",
+    "7836300",
+    "cite-guide",
 ]
 
+# The companion-paper note in the hero names the author, so the whole element goes.
+CITE_NOTE = re.compile(r'\s*<aside\b[^>]*\bid="cite-guide"[^>]*>.*?</aside>', re.IGNORECASE | re.DOTALL)
 # Links to the author's own site or GitHub account become plain text.
 OWN_LINK = re.compile(
     r'<a\b[^>]*href="[^"]*(?:laneluo\.com|github\.com/ericluo04)[^"]*"[^>]*>(.*?)</a>',
@@ -44,6 +50,7 @@ NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 
 
 def scrub(html: str) -> str:
+    html = CITE_NOTE.sub("", html)
     html = OWN_LINK.sub(r"\1", html)
     html = OWN_URL.sub("", html)
     if NOINDEX not in html:

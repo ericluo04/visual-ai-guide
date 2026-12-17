@@ -150,6 +150,7 @@ main { min-width: 0; max-width: var(--col); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: center; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
 .hero h1 { font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.4rem); font-weight: 750; letter-spacing: -0.02em; }
 .hero .sub { margin-top: 16px; font-size: 1.08rem; color: var(--muted); max-width: 58ch; }
+.hero .note { margin-top: 18px; }
 .hero .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; font: 500 0.76rem var(--font-mono); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--surface); }
 .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -414,6 +415,7 @@ footer .wrap { display: grid; gap: 6px; }
   <div>
     <h1>Visual AI for Marketing Research</h1>
     <p class="sub">A practitioner guide to the current tools for turning images and video into data, predicting outcomes from images and video, and generating new images and video. Each section names the best open and closed model options, gives a short code example, points to benchmarks that track progress in that area, and cites relevant marketing paper(s).</p>
+    <aside class="note" id="cite-guide" aria-label="Companion paper and contact"><p>This guide is a companion piece to <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7836300">Zwebner et al. (2026)</a>. Please cite that article if you have used this guide as a reference. If you have any questions or suggestions that can improve this document, please email <a href="mailto:lan.luo@yale.edu" style="white-space:nowrap">lan.luo@yale.edu</a>.</p></aside>
   </div>
   <figure style="margin:0">
     <svg class="adfig" viewBox="0 0 300 262" role="img" aria-label="An ad for a sparkling wine: a green bottle with black neck foil and an orange label next to a tulip glass of pale bubbly wine and a cork, on a light tablecloth in window light. A scan line sweeps across the photo and reveals a heatmap of product presence over the bottle but not the glass, next to a card showing a predicted click rate of plus 18 percent">
