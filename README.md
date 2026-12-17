@@ -17,7 +17,7 @@ Each section lists the best open and closed options, gives a short illustrative 
 4. Change the "Released" month in the picks table if the model version changed.
 5. Change the "Checked" date in the side rail and in the "How to read this guide" Track it card.
 
-Model rankings were checked on 17 November 2026.
+Model rankings were checked on 17 December 2026.
 
 ## Preview locally
 
