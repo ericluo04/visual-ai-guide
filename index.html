@@ -19,7 +19,7 @@
   --muted: #5b616b;
   --line: #dcdfe4;
   --accent: #1d4f91;
-  --tint: #edf2f7;      /* the one tinted content box: In marketing research */
+  --tint: #edf2f7;      /* In marketing research, and the hover fill of options and chips */
   --open: #17694c;
   --closed: #8c4a10;
   --tk-kw: #1d4f91;
@@ -37,7 +37,6 @@
   --r-in: 3px;          /* things inside a frame: the outer radius minus the gap */
   --rail: 210px;
   --col: 820px;
-  --measure: 680px;     /* running text is narrower than the tables */
 }
 @media (max-width: 640px) { :root { --t-1: 32px; --t-2: 24px; } }
 @media (prefers-color-scheme: dark) {
@@ -87,11 +86,13 @@ code { font-family: var(--mono); font-size: var(--t-sm); background: var(--surfa
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
-.topbar .wrap { display: flex; align-items: center; gap: 16px; height: 58px; }
-.brand { display: flex; align-items: center; font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
+.topbar .wrap { display: flex; align-items: center; gap: 12px; height: 58px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--fg); text-decoration: none; white-space: nowrap; }
 .brand-short { display: none; }
+.brand-mark { display: grid; grid-template-columns: repeat(4, 5px); gap: 2px; }
+.brand-mark i { width: 5px; height: 5px; border-radius: 1px; background: var(--accent); }
 @media (max-width: 600px) { .brand-full { display: none; } .brand-short { display: inline; } }
-.topnav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.topnav { display: flex; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
 .topnav::-webkit-scrollbar { display: none; }
 .topnav a { font-size: var(--t-sm); color: var(--muted); text-decoration: none; padding: 4px 8px; border-radius: var(--r-in); white-space: nowrap; }
 .topnav .nav-m { display: none; }   /* phone-only links: on wider screens the rail lists these sections */
@@ -103,7 +104,7 @@ code { font-family: var(--mono); font-size: var(--t-sm); background: var(--surfa
 }
 .theme-btn:hover { border-color: var(--muted); }
 .theme-btn svg { width: 15px; height: 15px; }
-@media (max-width: 1100px) { .topnav { display: none; } .theme-btn { margin-left: auto; } }
+@media (max-width: 1120px) { .topnav { display: none; } .theme-btn { margin-left: auto; } }
 /* Below 900 px the rail is hidden, so the section links return as a second row that scrolls sideways. */
 @media (max-width: 900px) {
   html { scroll-padding-top: 112px; }
@@ -157,7 +158,6 @@ main { counter-reset: sec -1; }
 section.s { counter-increment: sec; }
 /* Same numbering as the rail. The "/ \"\"" alt text keeps screen readers from reading the number. */
 section.s > header > h2::before { content: counter(sec, decimal-leading-zero); content: counter(sec, decimal-leading-zero) / ""; margin-right: 12px; font-weight: 400; color: var(--muted); }
-.lede, .prose, .note p { max-width: var(--measure); }
 .prose { display: grid; gap: 12px; }
 /* Vertical rhythm: 48 above a subsection, 16 between blocks, 32 above Track it, 24 above In marketing research */
 section.s > h3 { margin: 48px 0 16px; }
@@ -185,13 +185,11 @@ p.prose { display: block; }
 .crumbs button { border: 0; background: none; color: var(--accent); font: inherit; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .crumbs .sep { opacity: 0.5; }
 .q { font-size: var(--t-3); font-weight: 600; line-height: 1.25; margin-bottom: 16px; }
-/* Options are full-width table-like cells that fill the frame: a link-colored title and a hairline, no box of their own */
-.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin: 0 -16px -16px; }
-.opt { display: grid; align-content: start; gap: 4px; padding: 16px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--accent); text-align: left; font: 600 var(--t-body)/1.4 var(--font); cursor: pointer; }
+.opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.opt { display: grid; align-content: start; gap: 4px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface-2); color: var(--fg); text-align: left; font: 600 var(--t-body)/1.4 var(--font); cursor: pointer; }
 .opt small { color: var(--muted); font-weight: 400; font-size: var(--t-sm); }
-.opt:hover { background: var(--surface-2); }
-.opt:hover span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.opt:focus-visible { outline-offset: -3px; }
+.opt:hover { border-color: var(--accent); background: var(--tint); }
+.opt:focus-visible { border-radius: var(--r); }
 .leaf { display: grid; gap: 16px; }
 .leaf .pick { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
 .leaf .pick-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
@@ -201,30 +199,34 @@ p.prose { display: block; }
 .btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btn.ghost { background: transparent; color: var(--accent); padding-inline: 4px; }
 
-/* Illustrative example: one problem, separate questions (each reuses .paper) */
+/* Illustrative example: one problem, separate question cards (cards reuse .paper) */
 .ex-banner { font-weight: 600; margin-bottom: 8px; }
-.ex-cards { display: grid; gap: 32px; margin-top: 24px; }
-.ex-card { align-content: start; padding-top: 16px; border-top: 1px solid var(--line); }
+.ex-cards { display: grid; gap: 16px; margin-top: 16px; }
+.ex-card { padding: 16px; border: 1px solid var(--line); border-radius: var(--r); }
+.ex-card h4 { text-align: center; }
 .ex-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ex-group { margin-top: 32px; }
+.ex-group { margin-top: 16px; padding: 12px 16px 16px; border: 1px dashed var(--line); border-radius: var(--r); }
 .ex-group-title { margin-bottom: 8px; font-size: var(--t-sm); color: var(--muted); }
-.ex-group-grid { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); grid-template-rows: 1fr 1fr; row-gap: 32px; }
-.ex-pred { grid-area: 1 / 1 / 3 / 2; }
+.ex-group-grid { display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 16px 8px; }
+.ex-pred { grid-area: 1 / 1 / 3 / 2; align-self: center; }
 .ex-loc { grid-area: 1 / 3; }
 .ex-glob { grid-area: 2 / 3; }
-.ex-arrow { display: none; width: 24px; height: 24px; margin-left: -4px; stroke-width: 1.5; color: var(--muted); }
-.ex-fork { grid-area: 1 / 2 / 3 / 3; width: 32px; height: 100%; overflow: visible; color: var(--muted); }
-.ex-join { display: flex; align-items: center; gap: 8px; margin: 24px 0 16px; color: var(--muted); font-size: var(--t-sm); }
-.ex-join svg { width: 16px; height: 28px; stroke-width: 1.5; }
+.ex-arrow { display: none; width: 24px; height: 24px; justify-self: center; color: var(--accent); }
+.ex-fork { grid-area: 1 / 2 / 3 / 3; align-self: center; width: 36px; height: 120px; color: var(--accent); }
+.ex-join { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 12px 0; color: var(--muted); font-size: var(--t-sm); }
+.ex-join svg { width: 16px; height: 28px; }
 @media (max-width: 600px) {
-  .ex-group-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 16px; }
+  .ex-group-grid { grid-template-columns: minmax(0, 1fr); }
   .ex-two { grid-template-columns: minmax(0, 1fr); }
   .ex-group-grid > *, .ex-group-grid > .ex-arrow { grid-area: auto; }
   .ex-arrow { display: block; transform: rotate(90deg); }
   .ex-fork { display: none; }
 }
-.ex-lbl { margin-top: 8px; font-size: var(--t-xs); font-weight: 600; color: var(--muted); }
-.ex-chips { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.ex-lbl { margin-top: 8px; font-size: var(--t-xs); font-weight: 600; }
+.ex-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ex-chips a { max-width: 100%; white-space: nowrap; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); font-size: var(--t-xs); line-height: 1.4; text-decoration: none; }
+.ex-chips a:hover { border-color: var(--accent); background: var(--tint); }
+.ex-chips a:focus-visible { border-radius: 999px; }
 
 /* Full map */
 .map { display: grid; gap: 24px; }
@@ -366,6 +368,7 @@ footer .wrap { display: grid; gap: 4px; }
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Visual AI Practitioner's Guide, back to top">
+      <span class="brand-mark" aria-hidden="true"><i></i><i style="opacity:.35"></i><i style="opacity:.7"></i><i style="opacity:.2"></i><i style="opacity:.55"></i><i></i><i style="opacity:.3"></i><i style="opacity:.8"></i></span>
       <span class="brand-full">Visual AI Practitioner's Guide</span><span class="brand-short" aria-hidden="true">Visual AI Guide</span>
     </a>
     <nav class="topnav" aria-label="Sections">
@@ -597,7 +600,7 @@ footer .wrap { display: grid; gap: 4px; }
         <p class="ex-chips"><a href="#predict">Predict outcomes</a></p>
       </div>
       <svg class="ex-arrow a1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15"/><path d="M14 7l5 5-5 5"/></svg>
-      <svg class="ex-fork" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 28h24M19 23l5 5-5 5"/><line x1="10" y1="28" x2="10" y2="50%"/><svg y="50%" overflow="visible"><path d="M10 0v44h14M19 39l5 5-5 5"/></svg></svg>
+      <svg class="ex-fork" viewBox="0 0 36 120" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 60h12M14 12v96M14 12h18M14 108h18"/><path d="M27 7l5 5-5 5M27 103l5 5-5 5"/></svg>
       <div class="paper ex-card ex-loc">
         <h4>What drives individual predictions?</h4>
         <p class="ex-lbl">Illustrative approach</p>
