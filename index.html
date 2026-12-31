@@ -990,6 +990,15 @@ with torch.inference_mode():
 scores = (img_emb @ txt_emb.T).squeeze(1)           # cosine of each image with the phrase
 top10 = [image_paths[i] for i in scores.argsort(descending=True)[:10]]</code></pre></div>
     </details>
+    <div class="mkt">
+      <div class="mkt-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></svg>In marketing research</div>
+      <ul class="mkt-list">
+        <li><p class="cite">Ringel, Daniel M., and Bernd Skiera (2016). "Visualizing Asymmetric Competition Among More Than 1,000 Products Using Big Search Data." Marketing Science 35(3): 511–534. <a href="https://doi.org/10.1287/mksc.2015.0950">doi</a></p>
+          <p>Uses search data from a product and price comparison site to place 1,124 LED TVs on a two-dimensional map that shows which products compete. It does not use embeddings, but is an example of dimensionality reduction for visualizing market structure.</p></li>
+        <li><p class="cite">Matthe, Maximilian, Daniel M. Ringel, and Bernd Skiera (2023). "Mapping Market Structure Evolution." Marketing Science 42(3): 589–613. <a href="https://doi.org/10.1287/mksc.2022.1385">doi</a></p>
+          <p>Maps how 1,092 US public firms moved relative to one another from 1998 to 2017, based on how similar the product descriptions in their annual reports are. It is also dimensionality reduction for visualizing market structure without embeddings: the method, EvoMap, extends tools such as t-SNE, which place similar items close together, to a series of maps over time.</p></li>
+      </ul>
+    </div>
 
     <h3>Use embeddings in a regression</h3>
     <div class="prose">
